@@ -1,45 +1,32 @@
-/* On top of base.css, which is the same file as in the other tools. The look is the one of the CRM and the company assistant. Nothing here comes from the internet. */
-:root{color-scheme:light;--dark:#174831;--warn:#a65f00;--warn-soft:#fff9ec;--red:#a11a1a;--ring:#a9cbb8;--r:10px;--big:14px}
-/* Sizes: 14 pixels on a laptop and on a phone. Everything else is a share of that, so a person's own larger letters in the browser still count. */
-html{font-size:87.5%}body{font-size:1rem;line-height:1.5;overflow-x:clip}*{min-width:0}
-h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.01em;margin-bottom:.8rem}h2{font-size:1.15rem;margin:1.8rem 0 .6rem}h3{font-size:1rem;margin:1.3rem 0 .4rem}
-main p{margin-bottom:.7rem}a{color:var(--main)}.note{color:var(--soft);font-size:.92rem}footer{padding:0 1.5rem 1.5rem;color:var(--soft);font-size:.92rem}
-.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.6rem;background:#fff;padding:.5rem 1rem;z-index:9}
-button,.button{border-radius:var(--r);min-height:2.55rem;font-weight:600}button:hover,.button:hover{filter:none;background:var(--dark)}button.quiet,.button.quiet{border-color:var(--edge)}button.quiet:hover,.button.quiet:hover{background:var(--mist);border-color:var(--main)}
-button:disabled{background:var(--mist);color:var(--soft);border-color:var(--line);cursor:not-allowed}
-input,select,textarea{border:1px solid var(--edge);border-radius:var(--r);padding:.45rem .7rem;background:#fff;font:inherit;max-width:100%}input,select{min-height:2.55rem}textarea{display:block;width:100%;margin-top:.2rem}
-input[type=checkbox],input[type=radio]{min-height:0;width:1.1rem;height:1.1rem;accent-color:var(--main);vertical-align:-.15rem}label{font-weight:600}label input,label select,label textarea{font-weight:400}
-label .pick{font-weight:400}.pick{display:block;font-weight:400;margin:.35rem 0}form{margin-bottom:.9rem}
-
-/* The frame */
-header{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:1rem;padding:.6rem 1.5rem;background:var(--main);color:#fff;border:0;min-height:4rem}header form{margin:0}header :focus-visible{outline-color:#fff}
-.brand{display:flex;align-items:center;gap:.75rem;margin-right:auto;color:#fff;text-decoration:none;line-height:1.25}.brand .logo{width:2.4rem;height:2.4rem;flex:none}.brand strong{display:block;color:#fff;font-size:1rem}.brand span span{color:#d9eae0;font-size:.9rem}
-.who{text-align:right;line-height:1.25;font-weight:600;margin:0}.who span{display:block;font-weight:400;font-size:.9rem}header .who span{color:#d9eae0}header button.quiet{background:transparent;color:#fff;border-color:var(--ring)}header button.quiet:hover{background:var(--dark);border-color:#fff}
-.desk{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:1.5rem;padding:1.2rem 1.5rem 2rem;max-width:112rem}.desk.alone{grid-template-columns:minmax(0,1fr)}
-.side{align-self:start;position:sticky;top:5.25rem;display:grid;gap:1rem;max-height:calc(100vh - 6rem);overflow:auto}.tabs,.parts{background:var(--mist);border-radius:var(--big);padding:.8rem .6rem}.tabs a{display:flex;align-items:center;min-height:2.5rem;padding:.2rem .8rem;border-radius:var(--r);color:var(--ink);text-decoration:none}
-.tabs a:hover,.parts a:hover{background:#fff}.tabs a[aria-current],.tabs a[aria-current]:hover{background:var(--main);color:#fff;font-weight:600}.tabs :focus-visible,.parts :focus-visible{outline-offset:-2px}.tabs .me,#open{display:none}
-.parts ol{list-style:none;margin:0;padding:0}.parts a{display:block;padding:.35rem .8rem;border-radius:var(--r);color:var(--ink);text-decoration:none;line-height:1.35}
-main{padding:.3rem 0 1rem;max-width:96rem}main:focus-visible{outline:0}main>section{scroll-margin-top:5rem;border-top:1px solid var(--line);margin-top:1.8rem;max-width:72rem}main>section>h2{margin-top:1.1rem}main>h1+section{border:0;margin-top:0}
+/* Only what the complaints agent needs on top of base.css and staff.css, which are the same files in every staff tool. Nothing here comes from the internet. */
+:root{--red:#a11a1a}
+/* The parts of one complaint stand under "Complaints" in the menu */
+.menu{max-height:calc(100vh - 7rem);overflow:auto}.menu :focus-visible{outline-offset:-2px}.menu .under a{min-height:0;padding:.35rem .7rem;font-weight:400;line-height:1.35}
+main{max-width:96rem}main>section:not(.green){scroll-margin-top:5.5rem;margin-top:2rem;max-width:76rem}main>h1+section{margin-top:0!important}main>section>h2{margin-top:0}main form{margin-bottom:.9rem}
+/* The next step of a complaint is a sentence, so its letters are smaller than an amount or a number */
+.green.next{border-radius:3rem var(--big) 3rem var(--big);padding:1.3rem 2rem 1.4rem 2.6rem;max-width:60rem}.green.next p{font-size:1.25rem;font-weight:600;line-height:1.35}.green.next strong{display:block;font-size:1rem}.green.next+.facts{margin-top:1rem}
+input[type=checkbox],input[type=radio]{min-height:0;width:1.1rem;height:1.1rem;accent-color:var(--main);vertical-align:-.15rem}label select{font-weight:400}.pick{display:block;font-weight:400;margin:.35rem 0}
 
 /* Boxes, lists and forms */
 .small{max-width:30rem}.small label{display:block;margin-bottom:.9rem}.small label input,.small label select{display:block;width:100%;margin-top:.2rem}
-.bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;padding:1rem 1.2rem;background:var(--mist);border-radius:var(--big)}.bar label{max-width:100%}.bar label input,.bar label select{display:block;margin-top:.2rem}.bar .note{flex-basis:100%;margin:0}.check .bar{background:none;padding:0}
-fieldset{border:1px solid var(--line);border-radius:var(--big);padding:.6rem 1.2rem .9rem;margin:0 0 1rem}legend{font-weight:600;padding:0 .3rem}
-table{border-collapse:collapse;font-size:.95rem;margin-bottom:.9rem}th,td{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--main);background:var(--page)}tr:hover td{background:var(--mist)}
-td form{margin:0}td button{min-height:0;padding:.2rem .7rem}.wide{overflow-x:auto}.list{width:100%}td.date,.nowrap{white-space:nowrap}
-.check,.alert,.message,.step{border:1px solid var(--warn);border-radius:var(--r);background:var(--warn-soft);padding:.7rem 1rem;margin:0 0 .7rem;max-width:60rem}.check p:last-child,.alert p:last-child{margin:0}
-.alert{border:2px solid var(--red);background:#fdf3f2}.message{border-color:var(--main);background:var(--mist);font-weight:600}.step{border:1.5px solid var(--main);background:#fff;margin-bottom:.9rem}
-td a[href^="/complaints/"]{white-space:nowrap}.late{color:var(--red);font-weight:600}.words{white-space:pre-wrap;overflow-wrap:anywhere;max-width:48rem;border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:.8rem}
-summary{cursor:pointer;color:var(--main);padding:.3rem 0}details{margin-bottom:.7rem}details[open]>summary{margin-bottom:.4rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;padding:1.2rem 1.5rem;background:var(--mist);border-radius:var(--big)}.bar label{max-width:100%}.bar label input,.bar label select{display:block;margin-top:.2rem}.bar .note{flex-basis:100%;margin:0}.check .bar,td .bar{background:none;padding:0}
+fieldset{border:0;background:var(--mist);border-radius:var(--big);padding:1.2rem 1.5rem;margin:0 0 1rem}legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:.4rem}legend+*{clear:both}
+td form{margin:0}td.date,.nowrap{white-space:nowrap}td button.quiet{min-height:2.2rem;padding:.2rem .8rem}.list td{overflow-wrap:break-word}
+/* A warning, a message and an alert. The words say which one it is, not only the color */
+.check,.alert,.message{border:1px solid var(--warn);border-radius:var(--big);background:var(--warn-soft);padding:.8rem 1.2rem;margin:0 0 .7rem;max-width:60rem}.check p:last-child,.alert p:last-child{margin:0}
+.alert{border:2px solid var(--red);background:#fdf3f2}.message{border-color:var(--main);background:var(--mist);font-weight:600}
+td a[href^="/complaints/"]{white-space:nowrap}.late{color:var(--red);font-weight:600}.words{white-space:pre-wrap;overflow-wrap:anywhere;max-width:48rem;background:var(--mist);border-radius:var(--big);padding:1rem 1.2rem;margin-bottom:.8rem}td .words{background:none;padding:0;margin:.2rem 0 0}
+summary{cursor:pointer;color:var(--main);padding:.3rem 0}details{margin-bottom:.7rem}details[open]>summary{margin-bottom:.4rem}pre{white-space:pre-wrap;font:inherit;margin:0}
 .facts{display:grid;grid-template-columns:12rem minmax(0,1fr);max-width:60rem;margin:0 0 1rem}.facts dt{color:var(--soft)}.facts dd{font-weight:600}.facts dd p,.facts dd .note,.facts dd form{font-weight:400}.facts dt,.facts dd{margin:0;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.panel article{display:none}.panel article:target,.panel article.shown{display:block;position:fixed;z-index:5;top:0;right:0;bottom:0;width:27rem;overflow:auto;background:var(--mist);border-radius:var(--big) 0 0 var(--big);box-shadow:0 8px 24px #17211c2e;padding:1.5rem;overflow-wrap:anywhere}
+.panel article{display:none}.panel article:target,.panel article.shown{display:block;position:fixed;z-index:6;top:0;right:0;bottom:0;width:27rem;overflow:auto;background:var(--mist);border-radius:var(--big) 0 0 var(--big);box-shadow:0 8px 24px #17211c2e;padding:1.5rem;overflow-wrap:anywhere}
 .panel h2{margin:0}.panel article:focus{outline:none}.passage{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin:1rem 0}.passage p{background:var(--mark);border-radius:6px;padding:.2rem .5rem;margin:0 0 .45rem}
 .decide td input,.decide td select{width:100%}.decide{width:100%;max-width:60rem}#letter textarea{max-width:60rem;line-height:1.5}
 .chat{max-width:44rem;margin:0 auto}.chat .talk p{padding:.7rem 1rem;border:1px solid var(--line);border-radius:var(--big);margin:0 3rem .7rem 0;background:#fff}.chat .talk p.client{margin:0 0 .7rem 3rem;background:var(--mist)}.said{white-space:pre-wrap;overflow-wrap:anywhere}
-details .talk p{margin-bottom:.4rem}.top3{padding-left:1.4rem;margin:0 0 1rem}.top3 li{padding:.25rem 0}td.number,th.number{text-align:right;font-variant-numeric:tabular-nums}.busy{color:var(--soft)}
-@media(min-width:901px){.reading .desk{grid-template-columns:minmax(0,1fr)}.reading .side{display:none}.reading main{margin-right:27rem}}
-@media screen and (max-width:900px){input,select,textarea{font-size:max(1rem,16px)}input:not([type=checkbox],[type=radio]),select,button,.button,.tabs a{min-height:44px}td button{min-height:36px}header{position:static;padding:.6rem 1rem;min-height:0}header .who,header>form{display:none}
-.desk{display:block;padding:1rem 1rem 2rem}.side{position:static;display:block;max-height:none}.tabs{margin-bottom:1rem}.script .tabs:not(.show){display:none}#open:not([hidden]){display:inline-flex;align-items:center}.tabs .me{display:block;border-top:1px solid var(--line);margin-top:.5rem;padding:.8rem}.tabs .me .who{display:block;text-align:left;margin-bottom:.6rem}.tabs .me form{margin:0}.parts{display:none}
-footer{padding:0 1rem 1.5rem}.wide table{min-width:44rem}.facts{grid-template-columns:1fr}.facts dt{border:0;padding-bottom:0}.facts dd{padding-top:0}
+details .talk p{margin-bottom:.4rem}.top3{padding-left:1.4rem;margin:0 0 1rem}.top3 li{padding:.25rem 0}.busy{color:var(--soft)}
+@media(min-width:861px){.reading .desk{grid-template-columns:minmax(0,1fr)}.reading .menu{display:none}.reading main{margin-right:27rem}}
+@media screen and (max-width:860px){.menu{max-height:none}.menu .under a{min-height:2.95rem}td button.quiet{min-height:2.95rem}.green.next{padding:1.2rem 1.3rem 1.3rem 1.7rem}.facts{grid-template-columns:1fr}.facts dt{border:0;padding-bottom:0}.facts dd{padding-top:0}
 .panel article:target,.panel article.shown{width:auto;left:0;top:auto;max-height:65vh;border-radius:var(--big) var(--big) 0 0;padding:1.2rem 1rem}.chat .talk p{margin-right:1rem}.chat .talk p.client{margin-left:1rem}}
-@page{size:A4 landscape;margin:12mm}@media print{header,.side,.screen,form,.skip,.marks tr>:last-child{display:none}body{font-size:11px}.desk{display:block;padding:0}main{padding:0;max-width:none}.wide{overflow:visible}tr{break-inside:avoid}.steps tr{break-inside:auto}.steps th,.steps td{padding:.25rem .4rem}.facts{grid-template-columns:10rem 1fr}.facts dt,.facts dd{padding:.15rem 0;border:0}.words{margin:0 0 .3rem;padding:0 .6rem;max-width:none;border-width:0 0 0 2px;border-radius:0}.note{margin:.15rem 0 0;font-size:10px}h2{break-after:avoid}a{color:inherit;text-decoration:none}}
+@media screen and (min-width:601px) and (max-width:860px){.wide table{min-width:44rem}}
+/* The handler's decision on a phone: each choice and its reason below each other */
+@media screen and (max-width:600px){.decide thead{display:none}.decide,.decide tbody{display:block}.decide tr{display:grid;gap:.4rem;padding:.8rem 0;border-bottom:1px solid var(--line)}.decide td{border:0;padding:0}.decide td:first-child{font-weight:600}.decide td:nth-child(3):before{content:"Why you changed it";color:var(--soft)}.decide tr:hover td{background:none}}
+@page{size:A4 landscape;margin:12mm}@media print{.screen,form,.skip,.marks tr>:last-child{display:none}body{font-size:11px}.desk{padding:0}main{padding:0;max-width:none}.wide{overflow:visible}tr{break-inside:avoid}.steps tr{break-inside:auto}.steps th,.steps td{padding:.25rem .4rem}.facts{grid-template-columns:10rem 1fr}.facts dt,.facts dd{padding:.15rem 0;border:0}.words{margin:0 0 .3rem;padding:0 .6rem;max-width:none;background:none;border:0;border-left:2px solid var(--line);border-radius:0}.note{margin:.15rem 0 0;font-size:10px}h2{break-after:avoid}a{color:inherit;text-decoration:none}}

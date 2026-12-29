@@ -1,4 +1,6 @@
-"""The frame of every page, in the look of the other Fernhaven tools: green header, menu on the left. Also the sign-in page and the panel with evidence."""
+"""The frame of every page, in the one look of all Fernhaven staff tools: white header, menu on the left. Also the sign-in page and the panel with evidence.
+
+base.css, staff.css, staff.js, sign-in.css, sign-in.js and logo-green.svg are the same files in every tool. Only complaints.css and complaints.js are ours."""
 import re
 from html import escape
 from pathlib import Path
@@ -8,6 +10,7 @@ from app.history import source
 
 STATIC = Path(__file__).parent / "static"
 MADE_UP = "Made-up company and data. Personal project."
+HEADLINE = "Every complaint, its deadline and its evidence in one place"
 # The browser itself refuses anything from another address, so nothing can come from the internet
 ONLY_OURS = "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 
@@ -21,36 +24,40 @@ def logo(square, letter, fern):
             f'<path d="{F}" fill="{letter}"/><path d="{FERN}" fill="{fern}"/></g></svg>')
 
 
-def head(title, styles, script, more=""):
+def head(title, styles, scripts, more=""):
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}</title>{"".join(f'<link rel="stylesheet" href="/static/{name}">' for name in styles)}
-<script src="/static/{script}" defer></script>{more}</head>"""
+<title>{escape(title)}</title>{"".join(f'<link rel="stylesheet" href="/static/{name}">' for name in styles)}<link rel="icon" href="/static/logo-green.svg">
+{"".join(f'<script src="/static/{name}" defer></script>' for name in scripts)}{more}</head>"""
 
 
 def page(title, body, account=None, tabs=(), tab="", fresh="", parts="", about="Complaints"):
-    """One full page. `fresh` is the address of a page that keeps itself up to date. `parts` is the list of what is on a long page."""
-    person = f'<span class="who">{escape(account["person"])}<span>{escape(account["job"])}</span></span>' if account else ""
+    """One full page. `fresh` is the address of a page that keeps itself up to date. `parts` is the list of what is on a long page, and stands under its line in the menu."""
     out = '<form method="post" action="/sign-out"><button class="quiet">Sign out</button></form>' if account else ""
-    links = "".join(f'<a href="{address}"{" aria-current=page" if address == tab else ""}>{escape(name)}</a>' for address, name in tabs)
+    who = f'<div class="who">{escape(account["person"])}<span>{escape(account["job"])}</span></div>{out}' if account else ""
+    me = f'<div class="me"><strong>{escape(account["person"])}</strong><br><span class="note">{escape(account["job"])}</span>{out}</div>' if account else ""
+    links = "".join(f'<a href="{address}"{" aria-current=page" if address == tab else ""}>{escape(name)}</a>' + (parts if address == tab else "")
+                    for address, name in tabs)
     again = f'<noscript><meta http-equiv="refresh" content="10;url={fresh}"></noscript>' if fresh else ""
-    menu = f'<nav class="tabs" id="menu" aria-label="Pages">{links}<div class="me">{person}{out}</div></nav>' if links else ""
-    main = f'<main id="main">\n<h1>{escape(title)}</h1>\n{body}</main>'
-    return f"""{head(title, ("base.css", "complaints.css"), "complaints.js", again)}<body{f' data-fresh="{fresh}"' if fresh else ""}>
+    menu = f'<nav class="menu" id="pages" aria-label="Pages">{links}{me}</nav>' if links else ""
+    button = '\n<button id="open" type="button" aria-expanded="false" aria-controls="pages">Menu</button>' if links else ""
+    # complaints.js is first, so that it knows the page as it was sent, before staff.js prepares the lists for a phone
+    return f"""{head(title, ("base.css", "staff.css", "complaints.css"), ("complaints.js", "staff.js"), again)}<body{f' data-fresh="{fresh}"' if fresh else ""}>
 <a class="skip" href="#main">Go to the content</a>
-<header><a class="brand" href="/">{logo("#fff", "#1a5a3c", "#3f9d6e")}<span><strong>Fernhaven Wealth</strong><span>{escape(about)}</span></span></a>{person}{out}
-{'<button type="button" class="quiet" id="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>' if links else ""}</header>
-<div class="desk{"" if menu else " alone"}">{f'<div class="side">{menu}{parts}</div>' if menu else ""}{main}</div>
+<header><a class="brand" href="/"><span class="logo"></span><span><strong>Fernhaven Wealth</strong><span>{escape(about)}</span></span></a>{who}{button}</header>
+<div class="desk{"" if menu else " alone"}">{menu}<main id="main" tabindex="-1">
+<h1>{escape(title)}</h1>
+{body}</main></div>
 <footer>{MADE_UP}</footer></body></html>"""
 
 
 def sign_in(message=""):
-    """The sign-in page that all Fernhaven tools share: only the box. It has a style file of its own."""
+    """The sign-in page that all Fernhaven tools share: one line about the tool, and the box. It has a style file of its own."""
     wrong = f'<p class="wrong" role="alert">{escape(message)}</p>\n' if message else ""
-    return f"""{head("Sign in - Complaints", ("sign-in.css",), "sign-in.js")}<body>
+    return f"""{head("Sign in - Complaints", ("sign-in.css",), ("sign-in.js",))}<body>
 <div class="back" aria-hidden="true"><svg viewBox="80 40 132 180"><path class="stem" d="{F}"/><path class="fern" d="{FERN}"/></svg></div>
 <div class="top">{logo("#1f5b3f", "#fff", "#8fd0ae")}<strong>Fernhaven Wealth</strong></div>
-<main class="gate"><form class="leaf" method="post" action="/sign-in">
+<main class="gate first"><div class="hello"><h2>{HEADLINE}</h2></div><form class="leaf" method="post" action="/sign-in">
 <h1>Complaints</h1>
 {wrong}<label>Sign-in name<input name="name" required autofocus autocomplete="username"></label>
 <div class="pass"><label>Password<input id="password" name="password" type="password" required autocomplete="current-password"></label><button type="button" id="show" hidden>Show</button></div>

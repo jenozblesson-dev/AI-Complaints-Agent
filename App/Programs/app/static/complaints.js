@@ -1,12 +1,22 @@
 // Every page works without this file. With it, evidence opens beside the place where you are, and lists stay up to date.
 let opener = null;
 
-// On a phone the menu opens with a button. Without this file the menu always shows
-const menu = document.getElementById('menu'), openMenu = document.getElementById('open');
-if (menu && openMenu) {
-  document.documentElement.classList.add('script');
-  openMenu.hidden = false;
-  openMenu.addEventListener('click', () => openMenu.setAttribute('aria-expanded', menu.classList.toggle('show')));
+// The page as it came from the app. staff.js runs after this and gives the lists their form for a phone
+let last = document.querySelector('main').innerHTML;
+
+// The same as in staff.js, for lists that arrive later: each cell gets the name of its column, which a phone shows in front of it
+function stack() {
+  document.querySelectorAll('table.list:not(.stack):not(.short)').forEach(table => {
+    const names = [...table.querySelectorAll('thead th')].map(one => one.textContent);
+    table.querySelectorAll('tbody tr').forEach(row => [...row.cells].forEach((cell, at) => {
+      if (!cell.textContent.trim() && !cell.children.length) { cell.textContent = ''; return; }
+      const box = document.createElement('div');
+      box.append(...cell.childNodes);
+      cell.append(box);
+      cell.dataset.name = names[at] || '';
+    }));
+    table.classList.add('stack');
+  });
 }
 
 function show(article, link) {
@@ -63,10 +73,12 @@ if (fresh) setInterval(async () => {
     if (!got.ok) return;
     const now = document.querySelector('main'), next = new DOMParser().parseFromString(await got.text(), 'text/html').querySelector('main');
     if (opener || document.activeElement !== active) return;
-    if (next.innerHTML === now.innerHTML) return;
+    if (next.innerHTML === last) return;
+    last = next.innerHTML;
     const place = [...now.querySelectorAll('a, button, summary')].indexOf(active), address = active.getAttribute('href');
     const open = [...now.querySelectorAll('details')].map(one => one.open);
     now.replaceChildren(...next.childNodes);
+    stack();
     now.querySelectorAll('details').forEach((one, i) => { one.open = open[i] || false; });
     const same = address ? now.querySelector(`a[href="${CSS.escape(address)}"]`) : now.querySelectorAll('a, button, summary')[place];
     if (place >= 0 && same) same.focus({preventScroll: true});

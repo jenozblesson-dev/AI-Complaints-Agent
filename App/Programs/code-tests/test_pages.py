@@ -95,7 +95,9 @@ class Lists(AppTest):
                     self.assertEqual(self.browser().get(file).status_code, 200)
                 self.assertNotIn(" style=", answer.text)  # the browser would refuse it
         for file in main.pages.STATIC.iterdir():
-            self.assertNotRegex(file.read_text(encoding="utf-8"), r"https?://|@import|url\(")
+            # The only file that a style may load is our own logo, and an SVG names its own kind of file with an address that nobody opens
+            text = file.read_text(encoding="utf-8").replace("url(logo-green.svg)", "").replace('xmlns="http://www.w3.org/2000/svg"', "")
+            self.assertNotRegex(text, r"https?://|@import|url\(")
 
     def test_the_shared_sign_in_page(self):
         """The same page in every Fernhaven tool: only the box, and no line that says who it is for."""
@@ -105,6 +107,22 @@ class Lists(AppTest):
         self.assertNotRegex(page.lower(), r"staff|client|<nav|<header")
         wrong = self.browser().post("/sign-in", data={"name": "complaints", "password": "wrong"}).text
         self.assertIn('<p class="wrong" role="alert">The sign-in name or password is not correct.</p>', wrong)
+
+    def test_the_one_look_of_all_staff_tools(self):
+        """The shared files, at most one green panel, and the page that is open stands in the menu with the parts of the complaint under it."""
+        self.email("Hello FW1001")
+        manager = self.sign_in("complaints")
+        for place in ("/", "/complaints/1", "/approvals", "/closed-by-agent", "/causes", "/record", "/tests"):
+            page = manager.get(place).text
+            with self.subTest(place):
+                for file in ("base.css", "staff.css", "staff.js", "logo-green.svg"):
+                    self.assertIn(f'"/static/{file}"', page)
+                self.assertLess(page.index("staff.css"), page.index("complaints.css"))
+                self.assertLessEqual(page.count('class="green'), 1)
+                self.assertEqual(page.count("aria-current=page"), 1)
+        parts = manager.get("/complaints/1").text
+        menu = parts[parts.index('<nav class="menu"'):].split("</nav>")[0]
+        self.assertEqual(re.findall(r'href="#(\w+)"', menu), PARTS)
 
     def test_what_the_client_wants(self):
         self.model.says["wants"] = "Please <b>pay</b> me back"

@@ -207,7 +207,8 @@ passwords to a safe place now, not into a file in the project folder. The app ke
             body += updates_due(name)
         if name in APPROVERS:
             waiting = len(choices.waiting(name)) + len(choices.delays(name))
-            body += (f'<p class="step"><a href="/approvals">{waiting} complaint{" waits" if waiting == 1 else "s wait"} for your approval</a></p>\n'
+            body += (f'<section class="green"><p class="over">Needs you</p><p class="main">{waiting} complaint{" waits" if waiting == 1 else "s wait"} for your approval</p>'
+                     '<div class="acts"><a class="button" href="/approvals">Open the list</a></div></section>\n'
                      if waiting else "<p>No complaint waits for your approval.</p>\n")
         if name in SEES_ALL | HANDLERS:
             body += complaints_list(name)
@@ -399,7 +400,7 @@ passwords to a safe place now, not into a file in the project folder. The app ke
                        key=lambda c: (c["next_day"] or date.max, c["id"]))
         rows = []
         for case in found:
-            number = link(case) if choices.may_open(name, case) else case["number"]
+            number = link(case) if choices.may_open(name, case) else f'<span class="nowrap">{case["number"]}</span>'
             new = "<br><strong>New message</strong>" if any(not m["seen"] for m in case["more"]) else ""
             check = "<br>Check first" if case["status"] not in DONE and (
                 case["check_first"] or not case["client"] or any(m["check_first"] for m in case["more"])) else ""
@@ -509,8 +510,7 @@ passwords to a safe place now, not into a file in the project folder. The app ke
         body += "<details><summary>Every step so far</summary>\n" + table(["Step", "Done by", "Result"], [
             [escape(str(r[k])) for k in ("step", "done_by", "result")] for r in cases.record(case_id)], "Every step so far") + "</details>\n" + (
                 record_link(case) if account["name"] in READS_THE_RECORD else "") + evidence.panel()
-        beside = '<nav class="parts" aria-label="Parts of this page"><ol>' + "".join(
-            f'<li><a href="#{name}">{title}</a></li>' for name, title, _ in parts) + "</ol></nav>"
+        beside = '<div class="under" role="group" aria-label="Parts of this page">' + "".join(f'<a href="#{name}">{title}</a>' for name, title, _ in parts) + "</div>"
         return page(f"Complaint {case['number']}", body, account, refresh=case["drafting"] and not message, address=f"/complaints/{case_id}", parts=beside)
 
     # 1. Summary
@@ -527,7 +527,7 @@ passwords to a safe place now, not into a file in the project folder. The app ke
         about = "" if not client else "<details><summary>About the client</summary>\n" + facts([
             ("Our contact", escape(client["Main contact"])), ("Email address on our record", escape(client["Email address"])),
             ("Phone number on our record", escape(str(client["Phone number"]))), ("How we matched them", escape(case["client_reason"]))]) + "</details>\n"
-        return (facts(rows) + f'<p class="step"><strong>Next step:</strong> {escape(choices.next_step(case))}</p>\n'
+        return (f'<div class="green next"><p><strong>Next step:</strong> {escape(choices.next_step(case))}</p></div>\n' + facts(rows)
                 + "<details><summary>All deadlines</summary>\n" + deadlines_table(case) + "</details>\n" + about)
 
     def in_short(case):
@@ -983,7 +983,7 @@ The agent makes a new draft, in place of this letter.</form>
             [f"{decisions.UPSET}<br><span class=\"note\">Suggested band: {escape(band)}</span>", money("upset", decisions.UPSET),
              reason("upset") + '<br><span class="note">Needed only for an amount outside the band</span>']], kind="decide") + f"""
 {letter}
-<button>Save my decision</button></form>
+<button{' class="quiet"' if case["decision"] else ""}>Save my decision</button></form>
 {again}{short}{send}"""
 
     def approval_form(case, name):
