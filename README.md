@@ -2,6 +2,8 @@
 
 **An AI agent for a pensions and investments company. It reads a client's complaint, finds out what happened, and prepares the case for a person to decide.**
 
+Part of [my portfolio](https://jenozblesson-dev.github.io/#complaints) of AML and AI projects.
+
 ![The list of complaints, with the next deadline and who must act](screenshots/home-page.png)
 
 > This is a personal project and a trial version. The company, Fernhaven Wealth, and its staff, clients and complaints are made up. The agent makes mistakes. It is not financial or legal advice.
