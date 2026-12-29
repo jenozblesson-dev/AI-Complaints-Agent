@@ -138,7 +138,7 @@ You need Windows, Python 3.13 and [Ollama](https://ollama.com/).
 | --- | --- |
 | `How it was built/Programs/app` | The agent and its web pages |
 | `How it was built/Programs/data` | The made-up client history and the practice emails and chats |
-| `How it was built/Programs/code-tests` | The automatic tests of the program. They use a stand-in for the model |
+| `How it was built/Programs/code-tests` | The automatic tests of the program. They use a stand-in for the model. To run them: `.venv\Scripts\pip install httpx`, then `.venv\Scripts\python -m unittest discover -s code-tests` |
 | `How it was built/Programs/tests` | The right answers for the practice messages. The hidden complaints are not included |
 | `How it was built/Shared` | The made-up company documents, clients and staff that the agent reads, without passwords |
 | `screenshots` | The pictures on this page |
