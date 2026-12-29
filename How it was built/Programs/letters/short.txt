@@ -1,0 +1,16 @@
+Dear {contact},
+
+Thank you for telling us on {happy_day} that you are happy with how we dealt with your complaint of {arrived}. Its number is {number}. We now see your complaint as resolved, and we have closed it.
+
+What we will do
+{right}
+
+If you are unhappy later
+You can still ask the Financial Ombudsman Service to look at your complaint. It is independent and free for you. You can read more on its website, {ombudsman}.
+
+{limit}{pension}
+
+Customer Services
+Fernhaven Wealth
+
+Made-up company and data. Personal project.

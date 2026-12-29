@@ -1,0 +1,19 @@
+Dear {contact},
+
+This is about your complaint of {arrived}. Its number is {number}.
+
+We told you that we would reply by {final_day}. Our final response is not ready yet, and we are sorry for that.
+
+Why it takes longer
+{reason}
+
+What happens next
+We are still working on your complaint. We will write to you at least every 2 weeks, until we send you our final response.
+
+What you can do now
+You do not have to wait for us. You can now ask the Financial Ombudsman Service to look at your complaint. It is independent and free for you. Its website is {ombudsman}, and its leaflet is attached to this email.{pension}
+
+Customer Services
+Fernhaven Wealth
+
+Made-up company and data. Personal project.

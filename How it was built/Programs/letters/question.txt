@@ -1,0 +1,16 @@
+Dear {contact},
+
+We are looking into your complaint, {number}, and we need one thing from you to go on:
+
+{question}
+
+You can reply to this email. If you do not know, please reply "I don't know", and we will go on with what we have.
+
+This question was sent automatically. If you would like a person to deal with this, please reply with the word "person", or call us Monday to Friday, 08:30 to 17:30.
+
+Our final response is still due by {final_day}.
+
+Customer Services
+Fernhaven Wealth
+
+Made-up company and data. Personal project.

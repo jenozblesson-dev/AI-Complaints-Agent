@@ -1,0 +1,49 @@
+{
+  "acknowledge_working_days": {"value": 2, "document": "13 Complaints procedure", "version": "8", "section": "Deadlines"},
+  "short_letter_working_days": {"value": 3, "document": "13 Complaints procedure", "version": "8", "section": "Deadlines"},
+  "final_response_days": {"value": 56, "document": "13 Complaints procedure", "version": "8", "section": "Deadlines"},
+  "client_update_days": {"value": 14, "document": "13 Complaints procedure", "version": "8", "section": "Steps"},
+  "deadline_warning_days": {"value": [14, 5], "document": "Specification", "version": "1.3", "section": "Deadlines"},
+  "longest_message": {"value": 10000, "document": "Specification", "version": "1.2", "section": "INT-11"},
+  "days_allowed": {
+    "value": {"Stocks and Shares ISA": 3, "Investment Account": 5, "Personal Pension": 10, "Transfer": 15, "Address change": 2, "Reply to a message": 1},
+    "document": "15 Service standards", "version": "4", "section": "Standards"
+  },
+  "seconds_to_answer_a_call": {"value": 60, "document": "15 Service standards", "version": "4", "section": "Standards",
+    "line": "Answer a phone call | Within 60 seconds"},
+  "extra_days_new_bank_account": {"value": 3, "document": "11 Withdrawals procedure", "version": "4", "section": "If the bank details are new or have changed",
+    "line": "Wait 3 working days before you pay."},
+  "same_day_payment_approved_before": {"value": "13:00", "document": "11 Withdrawals procedure", "version": "4", "section": "How long it takes",
+    "line": "A client can pay 25 pounds for a same-day payment. This works only if the request is approved before 13:00."},
+  "days_between_transfer_updates": {"value": 10, "document": "12 Pension transfers procedure", "version": "3", "section": "How long it takes",
+    "line": "Keep the client informed every 10 working days."},
+  "second_approval_above": {"value": 50000, "document": "11 Withdrawals procedure", "version": "4", "section": "Approval limits", "date": "2026-03-03",
+    "line": "Above 50,000 pounds | Customer Services team leader, then a second approval from the Payments Manager"},
+  "second_approval_above_newer": {"value": 25000, "document": "23 Workshop notes withdrawal limit", "version": "1", "section": "Decisions", "date": "2026-11-12", "from": "2026-12-01",
+    "line": "From 1 December 2026, every withdrawal above 25,000 pounds needs a second approval."},
+  "free_paper_statements": {"value": "Free if the client needs them for accessibility reasons", "document": "07 Fees and charges", "version": "6", "section": "Other charges",
+    "line": "Paper statements | 10 | Each year, unless the client needs them for accessibility reasons. Then they are free"},
+  "interest_above_base_rate": {"value": 1, "document": "Compensation guide", "version": "1", "section": "Interest",
+    "line": "Use simple interest at the average Bank of England base rate for those days, plus 1 percentage point. The rates are in the file base-rates."},
+  "team_leader_approves_up_to": {"value": 250, "document": "13 Complaints procedure", "version": "8", "section": "Who can offer money"},
+  "head_of_service_approves_up_to": {"value": 2500, "document": "13 Complaints procedure", "version": "8", "section": "Who can offer money"},
+  "second_check_every": {"value": 5, "document": "Specification", "version": "1.3", "section": "Extra checks on automatic closing"},
+  "second_check_working_days": {"value": 2, "document": "Specification", "version": "1.3", "section": "Extra checks on automatic closing"},
+  "extra_support": {"value": 14, "document": "14 Helping vulnerable clients", "version": "3", "section": "Four things that can make a client vulnerable"},
+  "keep_complaint_files_years": {"value": 6, "document": "18 Data protection policy", "version": "6", "section": "How long we keep information",
+    "line": "Complaint files | 6 years after the complaint closes"},
+  "documents_of_each_step": {
+    "value": {
+      "3": ["13 Complaints procedure"], "5": ["13 Complaints procedure"], "6": ["13 Complaints procedure"],
+      "7": ["14 Helping vulnerable clients", "18 Data protection policy"],
+      "8": ["07 Fees and charges", "11 Withdrawals procedure", "12 Pension transfers procedure", "15 Service standards", "23 Workshop notes withdrawal limit"],
+      "9": ["07 Fees and charges", "11 Withdrawals procedure", "12 Pension transfers procedure", "15 Service standards", "23 Workshop notes withdrawal limit"],
+      "10": ["Compensation guide"], "11": ["13 Complaints procedure", "Compensation guide"], "12": ["13 Complaints procedure"]
+    }, "document": "Specification", "version": "1.3", "section": "Record"
+  },
+  "bank_holidays_england": {
+    "value": ["2026-01-01", "2026-04-03", "2026-04-06", "2026-05-04", "2026-05-25", "2026-08-31", "2026-12-25", "2026-12-28",
+              "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30", "2027-12-27", "2027-12-28"],
+    "document": "https://www.gov.uk/bank-holidays", "version": "checked on 25 December 2026", "section": "England and Wales"
+  }
+}

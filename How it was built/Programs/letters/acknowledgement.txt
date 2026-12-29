@@ -1,0 +1,14 @@
+Dear {contact},
+
+Thank you for your message of {arrived}. We are sorry that you are unhappy with us.
+
+We have logged your complaint, and its number is {number}. We are dealing with it, and someone who was not involved will look into what happened.
+
+We will reply in writing by {final_day}, which is within 8 weeks. We will also write to you at least every 2 weeks until then.
+
+If there is anything we can do to make this easier for you, such as large print or a call at a better time, please tell us. You can reply to this email, or call us Monday to Friday, 08:30 to 17:30.
+
+Customer Services
+Fernhaven Wealth
+
+Made-up company and data. Personal project.
